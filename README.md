@@ -90,7 +90,25 @@ ax[1].set_title('Distribution of Transaction Amounts', fontsize=12, fontweight='
 ax[1].legend()
 ax[1].set_xlim(0, 500)  # Focus on bulk of data
 
+
+
+
 plt.tight_layout()
 plt.show()
 
 print("\n💡 Insight: Fraud transactions tend to have different amount distributions than legitimate ones.")
+
+Step 2.3: PCA Features Correlation
+python
+# Correlation with target
+correlation = df.corr()['Class'].sort_values(ascending=False)
+print("Top features correlated with fraud:")
+print(correlation.head(10))
+
+# Heatmap of top correlated features
+top_features = correlation[1:11].index.tolist()
+plt.figure(figsize=(10, 8))
+sns.heatmap(df[top_features + ['Class']].corr(), annot=True, fmt='.2f', cmap='coolwarm', cbar_kws={'label': 'Correlation'})
+plt.title('Correlation of Top Features with Fraud', fontsize=12, fontweight='bold')
+plt.tight_layout()
+plt.show()
